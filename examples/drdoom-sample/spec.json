@@ -1,0 +1,111 @@
+{
+  "title": "Doctor Doom • Full Articulation Hybrid Sample",
+  "duration": 14.6,
+  "useSepiaFallback": false,
+  "captionPages": [
+    {
+      "start": 0.0,
+      "end": 1.168,
+      "words": [
+        { "text": "Banyak", "start": 0.0, "end": 0.412, "highlight": false },
+        { "text": "yang", "start": 0.412, "end": 0.687, "highlight": false },
+        { "text": "mengira", "start": 0.687, "end": 1.168, "highlight": false }
+      ]
+    },
+    {
+      "start": 1.168,
+      "end": 2.131,
+      "words": [
+        { "text": "Doctor", "start": 1.168, "end": 1.581, "highlight": true },
+        { "text": "Doom", "start": 1.581, "end": 1.856, "highlight": true },
+        { "text": "cuma", "start": 1.856, "end": 2.131, "highlight": false }
+      ]
+    },
+    {
+      "start": 2.131,
+      "end": 3.643,
+      "words": [
+        { "text": "penjahat", "start": 2.131, "end": 2.68, "highlight": false },
+        { "text": "biasa", "start": 2.68, "end": 3.024, "highlight": false },
+        { "text": "bertopeng", "start": 3.024, "end": 3.643, "highlight": false }
+      ]
+    },
+    {
+      "start": 3.643,
+      "end": 4.2,
+      "words": [
+        { "text": "besi.", "start": 3.643, "end": 4.0, "highlight": true }
+      ]
+    },
+    {
+      "start": 4.2,
+      "end": 5.571,
+      "words": [
+        { "text": "Padahal,", "start": 4.2, "end": 4.786, "highlight": false },
+        { "text": "sebelum", "start": 4.786, "end": 5.286, "highlight": false },
+        { "text": "jadi", "start": 5.286, "end": 5.571, "highlight": false }
+      ]
+    },
+    {
+      "start": 5.571,
+      "end": 6.786,
+      "words": [
+        { "text": "ancaman", "start": 5.571, "end": 6.071, "highlight": false },
+        { "text": "terbesar", "start": 6.071, "end": 6.643, "highlight": true },
+        { "text": "di", "start": 6.643, "end": 6.786, "highlight": false }
+      ]
+    },
+    {
+      "start": 6.786,
+      "end": 8.054,
+      "words": [
+        { "text": "semesta", "start": 6.786, "end": 7.286, "highlight": false },
+        { "text": "Marvel,", "start": 7.286, "end": 7.8, "highlight": true },
+        { "text": "dia", "start": 7.85, "end": 8.054, "highlight": false }
+      ]
+    },
+    {
+      "start": 8.054,
+      "end": 8.937,
+      "words": [
+        { "text": "cuma", "start": 8.054, "end": 8.326, "highlight": false },
+        { "text": "anak", "start": 8.326, "end": 8.597, "highlight": false },
+        { "text": "kecil", "start": 8.597, "end": 8.937, "highlight": false }
+      ]
+    },
+    {
+      "start": 8.937,
+      "end": 10.432,
+      "words": [
+        { "text": "yang", "start": 8.937, "end": 9.209, "highlight": false },
+        { "text": "ingin", "start": 9.209, "end": 9.548, "highlight": false },
+        { "text": "menyelamatkan", "start": 9.548, "end": 10.432, "highlight": false }
+      ]
+    },
+    {
+      "start": 10.432,
+      "end": 11.6,
+      "words": [
+        { "text": "ibunya", "start": 10.432, "end": 10.839, "highlight": true },
+        { "text": "dari", "start": 10.839, "end": 11.111, "highlight": false },
+        { "text": "neraka.", "start": 11.111, "end": 11.6, "highlight": true }
+      ]
+    },
+    {
+      "start": 12.4,
+      "end": 13.909,
+      "words": [
+        { "text": "Namanya", "start": 12.4, "end": 13.06, "highlight": false },
+        { "text": "Victor", "start": 13.06, "end": 13.626, "highlight": true },
+        { "text": "Von", "start": 13.626, "end": 13.909, "highlight": true }
+      ]
+    },
+    {
+      "start": 13.909,
+      "end": 14.6,
+      "words": [
+        { "text": "Doom.", "start": 13.909, "end": 14.4, "highlight": true }
+      ]
+    }
+  ]
+}

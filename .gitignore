@@ -1,0 +1,10 @@
+node_modules/
+.work/
+output/
+stills/
+*.mp4
+*.part.mp4
+*-sheet.jpg
+.DS_Store
+__pycache__/
+*.pyc

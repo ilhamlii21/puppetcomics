@@ -1,0 +1,18 @@
+{
+  "name": "puppetcomic",
+  "version": "1.0.0",
+  "description": "Cross-platform hybrid 2D Motion Comic AI video skill (AI halftone scenery + full-articulated HTML/SVG GSAP puppet rigs + karaoke captions)",
+  "private": true,
+  "scripts": {
+    "setup": "npm install --no-audit --no-fund",
+    "build": "python kit/build.py",
+    "stills": "python kit/build.py examples/drdoom-sample --stills 2.2,6.2,10.0",
+    "sheet": "python kit/sheet.py",
+    "audio:sfx": "python kit/generate-sfx.py --out-dir assets",
+    "audio:mix": "python kit/mix-audio.py",
+    "captions:align": "python kit/align-captions.py"
+  },
+  "dependencies": {
+    "playwright": "^1.49.0"
+  }
+}

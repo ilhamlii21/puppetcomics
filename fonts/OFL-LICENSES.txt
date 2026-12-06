@@ -1,0 +1,4 @@
+Bundled fonts in this folder are licensed under the SIL Open Font License (OFL), Version 1.1:
+- Montserrat (`montserrat-latin-900-normal.woff2`)
+- Inter Tight (`inter-tight-latin-800-normal.woff2`) — see `OFL-intertight.txt`
+- Poppins (`poppins-latin-600-normal.woff2`) — see `OFL-poppins.txt`

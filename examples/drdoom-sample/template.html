@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:'Montserrat';font-weight:900;src:url(fonts/montserrat-latin-900-normal.woff2) format('woff2')}
+@font-face{font-family:'InterTight';font-weight:800;src:url(fonts/inter-tight-latin-800-normal.woff2) format('woff2')}
+@font-face{font-family:'Poppins';font-weight:600;src:url(fonts/poppins-latin-600-normal.woff2) format('woff2')}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#09080c}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;background:#09080c;font-family:'Montserrat','InterTight',sans-serif}
+#bgWrap{position:absolute;inset:0;overflow:hidden}
+#bgImg{width:100%;height:100%;object-fit:cover;transform-origin:50% 45%}
+#bgImg.sepiaGrade{filter:sepia(.62) hue-rotate(-10deg) saturate(1.38) brightness(.82) contrast(1.08)}
+#moodOverlay{position:absolute;inset:0;background:radial-gradient(circle at 50% 72%,rgba(190,24,45,.55) 0%,rgba(20,8,12,.45) 65%,rgba(5,4,8,.85) 100%);opacity:0;pointer-events:none}
+svg#stage{position:absolute;left:0;top:0;width:1080px;height:1920px;pointer-events:none}
+#scrim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,5,10,.45) 0%,rgba(6,5,10,0) 18%,rgba(6,5,10,0) 56%,rgba(6,5,10,.78) 76%,rgba(6,5,10,.96) 100%);pointer-events:none}
+.handle{position:absolute;left:0;width:1080px;top:156px;text-align:center;font:600 20px/1 'Poppins',sans-serif;letter-spacing:.06em;color:rgba(254,240,199,.58);pointer-events:none}
+#heroBanner{position:absolute;left:50%;top:276px;transform:translate(-50%,-50%) scale(0);background:#090b12;border:5px solid #facc15;border-radius:10px;padding:12px 34px;color:#fef08a;font:900 38px/1 'Montserrat','InterTight',sans-serif;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;box-shadow:0 0 32px rgba(250,204,21,.45),0 12px 24px rgba(0,0,0,.75);visibility:hidden}
+#captions{position:absolute;left:0;width:1080px;top:1245px;padding:0 110px;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px 18px;text-align:center;line-height:1.18;pointer-events:none}
+.word{display:inline-block;font:900 60px/1.15 'Montserrat','InterTight',sans-serif;color:rgba(196,198,206,.56);text-shadow:0 4px 14px rgba(0,0,0,.95),-3px -3px 0 #07070c,3px -3px 0 #07070c,-3px 3px 0 #07070c,3px 3px 0 #07070c;transform-origin:50% 60%}
+.word.spoken{color:#ffffff}
+.word.hl.spoken{color:#fef08a;text-shadow:0 0 22px rgba(250,204,21,.65),0 4px 14px rgba(0,0,0,.95),-3px -3px 0 #07070c,3px -3px 0 #07070c,-3px 3px 0 #07070c,3px 3px 0 #07070c}
+.word.pink.spoken{color:#ff2e88;text-shadow:0 0 22px rgba(255,46,136,.68),0 4px 14px rgba(0,0,0,.95),-3px -3px 0 #07070c,3px -3px 0 #07070c,-3px 3px 0 #07070c,3px 3px 0 #07070c}
+</style></head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="__DURATION__" data-fps="30" data-width="1080" data-height="1920">
+  <div id="bgWrap"><img id="bgImg" src="bg_cosmos.png" alt="" /></div>
+  <div id="moodOverlay"></div>
+
+  <svg id="stage" viewBox="0 0 1080 1920">
+    <defs>
+      <pattern id="halftoneDark" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+        <circle cx="6" cy="6" r="2.1" fill="#06080c" opacity=".32"/>
+      </pattern>
+      <pattern id="halftoneLight" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+        <circle cx="5" cy="5" r="1.6" fill="#1e293b" opacity=".26"/>
+      </pattern>
+      <linearGradient id="cloakGrad" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#1b5e36"/><stop offset="60%" stop-color="#114024"/><stop offset="100%" stop-color="#082413"/>
+      </linearGradient>
+      <linearGradient id="tunicGrad" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#1e6b3d"/><stop offset="65%" stop-color="#134829"/><stop offset="100%" stop-color="#0b2c19"/>
+      </linearGradient>
+      <linearGradient id="steelGrad" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#cbd5e1"/><stop offset="50%" stop-color="#8b95a5"/><stop offset="100%" stop-color="#4b5563"/>
+      </linearGradient>
+      <radialGradient id="eyeGlow" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#fef9c3"/><stop offset="45%" stop-color="#fde047" stop-opacity=".75"/><stop offset="100%" stop-color="#22c55e" stop-opacity="0"/>
+      </radialGradient>
+      <radialGradient id="orbGrad" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#ffffff"/><stop offset="28%" stop-color="#fef08a"/><stop offset="65%" stop-color="#22c55e" stop-opacity=".72"/><stop offset="100%" stop-color="#22c55e" stop-opacity="0"/>
+      </radialGradient>
+      <filter id="glowBlur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="14"/></filter>
+    </defs>
+
+    <!-- Radial comic god rays behind Doom -->
+    <g id="godRays" transform="translate(540,660)" opacity=".48"></g>
+    <g id="particles"></g>
+
+    <!-- FULL-ARTICULATED DOCTOR DOOM PUPPET RIG -->
+    <g transform="translate(540,775)">
+      <g id="doomRig">
+        <!-- Back Cloak (sways gently) -->
+        <g id="cloakBack">
+          <path d="M-165,-125 C-235,80 -285,430 -315,790 L315,790 C285,430 235,80 165,-125 Z" fill="#0c301b" stroke="#08090d" stroke-width="9" stroke-linejoin="round"/>
+          <path d="M-158,-95 C-215,120 -255,450 -278,790 L-220,790 C-200,450 -170,130 -130,-95 Z" fill="#185230" opacity=".65"/>
+          <path d="M158,-95 C215,120 255,450 278,790 L220,790 C200,450 170,130 130,-95 Z" fill="#071e10" opacity=".8"/>
+          <!-- Golden rim light on cloak outer edges -->
+          <path d="M-165,-120 C-232,85 -278,425 -308,780" fill="none" stroke="#facc15" stroke-width="4" opacity=".65"/>
+          <path d="M165,-120 C232,85 278,425 308,780" fill="none" stroke="#fde047" stroke-width="3" opacity=".45"/>
+        </g>
+
+        <!-- Legs / Boots receding into dark vignette -->
+        <g id="legs">
+          <rect x="-118" y="340" width="96" height="440" rx="28" fill="#1b2430" stroke="#08090d" stroke-width="8"/>
+          <rect x="22" y="340" width="96" height="440" rx="28" fill="#1b2430" stroke="#08090d" stroke-width="8"/>
+          <!-- Knee guards -->
+          <ellipse cx="-70" cy="485" rx="46" ry="34" fill="#334155" stroke="#08090d" stroke-width="7"/>
+          <ellipse cx="70" cy="485" rx="46" ry="34" fill="#334155" stroke="#08090d" stroke-width="7"/>
+        </g>
+
+        <!-- Torso + Belt + Clasps -->
+        <g id="torsoGroup">
+          <!-- Tunic skirt below belt -->
+          <path d="M-132,205 L132,205 L148,430 C50,452 -50,452 -148,430 Z" fill="url(#tunicGrad)" stroke="#08090d" stroke-width="8" stroke-linejoin="round"/>
+          <path d="M-132,205 L132,205 L148,430 C50,452 -50,452 -148,430 Z" fill="url(#halftoneDark)"/>
+          <!-- Tunic chest -->
+          <path d="M-142,-125 L142,-125 L132,215 L-132,215 Z" fill="url(#tunicGrad)" stroke="#08090d" stroke-width="8" stroke-linejoin="round"/>
+          <path d="M-142,-125 L142,-125 L132,215 L-132,215 Z" fill="url(#halftoneDark)"/>
+          <!-- Subtle chest & fabric shading folds -->
+          <path d="M-55,-60 C-45,35 -42,115 -48,185 M55,-60 C45,35 42,115 48,185" fill="none" stroke="#071f11" stroke-width="5" stroke-linecap="round" opacity=".65"/>
+          <!-- Brown leather belt + Gold Square Buckle -->
+          <rect x="-140" y="168" width="280" height="50" rx="10" fill="#7c4a2d" stroke="#08090d" stroke-width="8"/>
+          <rect x="-140" y="168" width="280" height="50" rx="10" fill="url(#halftoneDark)" opacity=".5"/>
+          <rect x="-42" y="158" width="84" height="70" rx="10" fill="#facc15" stroke="#08090d" stroke-width="7"/>
+          <rect x="-20" y="177" width="40" height="32" rx="4" fill="#92400e" stroke="#08090d" stroke-width="5"/>
+          <!-- Twin Gold Cloak Clasps & Chain -->
+          <path d="M-84,-108 Q0,-64 84,-108" fill="none" stroke="#eab308" stroke-width="8" stroke-linecap="round"/>
+          <circle cx="-88" cy="-110" r="22" fill="#facc15" stroke="#08090d" stroke-width="6"/>
+          <circle cx="-88" cy="-110" r="9" fill="#b45309" stroke="#08090d" stroke-width="3"/>
+          <circle cx="88" cy="-110" r="22" fill="#facc15" stroke="#08090d" stroke-width="6"/>
+          <circle cx="88" cy="-110" r="9" fill="#b45309" stroke="#08090d" stroke-width="3"/>
+        </g>
+
+        <!-- LEFT ARM (Viewer's left: Shoulder -> UpperArm -> Elbow -> Forearm -> Hand) -->
+        <g transform="translate(-134,-92)">
+          <g id="leftShoulder">
+            <!-- Upper Arm centered cleanly on pivot (0,0) -> (0, 152) -->
+            <path d="M-22,-16 C-34,-8 -34,32 -30,148 C-28,172 16,172 18,148 C22,32 16,-16 -22,-16 Z" fill="url(#steelGrad)" stroke="#08090d" stroke-width="8"/>
+            <path d="M-22,-16 C-34,-8 -34,32 -30,148 C-28,172 16,172 18,148 C22,32 16,-16 -22,-16 Z" fill="url(#halftoneLight)"/>
+            <circle cx="-6" cy="30" r="4" fill="#1e293b"/><circle cx="-6" cy="74" r="4" fill="#1e293b"/><circle cx="-6" cy="118" r="4" fill="#1e293b"/>
+            <path d="M-24,-2 C-28,38 -26,90 -24,136" fill="none" stroke="#fde047" stroke-width="3" opacity=".65"/>
+
+            <!-- ELBOW PIVOT at exact (0, 154) -->
+            <g transform="translate(-4,154)">
+              <g id="leftElbow">
+                <!-- Forearm -->
+                <path d="M-22,4 L22,4 L26,136 C26,158 -26,158 -26,136 Z" fill="url(#steelGrad)" stroke="#08090d" stroke-width="8"/>
+                <path d="M-22,4 L22,4 L26,136 C26,158 -26,158 -26,136 Z" fill="url(#halftoneLight)"/>
+                <circle cx="-11" cy="54" r="3.5" fill="#1e293b"/><circle cx="11" cy="54" r="3.5" fill="#1e293b"/>
+                <circle cx="-12" cy="96" r="3.5" fill="#1e293b"/><circle cx="12" cy="96" r="3.5" fill="#1e293b"/>
+                <!-- Gauntlet Hand -->
+                <g transform="translate(0,148)">
+                  <path d="M-24,-10 C-30,18 -26,48 -6,58 C12,66 30,52 28,22 C26,2 20,-10 0,-10 Z" fill="#64748b" stroke="#08090d" stroke-width="7"/>
+                  <path d="M-12,24 L-12,50 M0,26 L0,54 M12,24 L12,50" stroke="#08090d" stroke-width="4" stroke-linecap="round"/>
+                </g>
+                <!-- Iconic Round Metallic Elbow Joint -->
+                <circle cx="0" cy="0" r="28" fill="#94a3b8" stroke="#08090d" stroke-width="8"/>
+                <circle cx="0" cy="0" r="14" fill="#cbd5e1" stroke="#08090d" stroke-width="4"/>
+                <circle cx="0" cy="0" r="4" fill="#08090d"/>
+              </g>
+            </g>
+            <!-- Shoulder Joint Cap -->
+            <circle cx="-4" cy="0" r="26" fill="#94a3b8" stroke="#08090d" stroke-width="7"/>
+          </g>
+        </g>
+
+        <!-- RIGHT ARM (Viewer's right: Shoulder -> UpperArm -> Elbow -> Forearm -> Hand + Energy Orb) -->
+        <g transform="translate(134,-92)">
+          <g id="rightShoulder">
+            <!-- Upper Arm centered cleanly on pivot (0,0) -> (4, 154) -->
+            <path d="M22,-16 C34,-8 34,32 30,148 C28,172 -16,172 -18,148 C-22,32 -16,-16 22,-16 Z" fill="url(#steelGrad)" stroke="#08090d" stroke-width="8"/>
+            <path d="M22,-16 C34,-8 34,32 30,148 C28,172 -16,172 -18,148 C-22,32 -16,-16 22,-16 Z" fill="url(#halftoneLight)"/>
+            <circle cx="6" cy="30" r="4" fill="#1e293b"/><circle cx="6" cy="74" r="4" fill="#1e293b"/><circle cx="6" cy="118" r="4" fill="#1e293b"/>
+            <path d="M24,-2 C28,38 26,90 24,136" fill="none" stroke="#fde047" stroke-width="3" opacity=".5"/>
+
+            <!-- ELBOW PIVOT at exact (4, 154) -->
+            <g transform="translate(4,154)">
+              <g id="rightElbow">
+                <!-- Forearm -->
+                <path d="M-22,4 L22,4 L26,136 C26,158 -26,158 -26,136 Z" fill="url(#steelGrad)" stroke="#08090d" stroke-width="8"/>
+                <path d="M-22,4 L22,4 L26,136 C26,158 -26,158 -26,136 Z" fill="url(#halftoneLight)"/>
+                <circle cx="-11" cy="54" r="3.5" fill="#1e293b"/><circle cx="11" cy="54" r="3.5" fill="#1e293b"/>
+                <circle cx="-12" cy="96" r="3.5" fill="#1e293b"/><circle cx="12" cy="96" r="3.5" fill="#1e293b"/>
+                <!-- Gauntlet Hand -->
+                <g transform="translate(0,148)">
+                  <path d="M24,-10 C30,18 26,48 6,58 C-12,66 -30,52 -28,22 C-26,2 -20,-10 0,-10 Z" fill="#64748b" stroke="#08090d" stroke-width="7"/>
+                  <path d="M-12,24 L-12,50 M0,26 L0,54 M12,24 L12,50" stroke="#08090d" stroke-width="4" stroke-linecap="round"/>
+                  <!-- Arcane Energy Orb attached to hand -->
+                  <g id="energyOrb" transform="translate(0,22)" opacity="0">
+                    <circle cx="0" cy="0" r="105" fill="url(#orbGrad)" filter="url(#glowBlur)"/>
+                    <circle cx="0" cy="0" r="38" fill="#fef08a" opacity=".88"/>
+                    <circle cx="0" cy="0" r="64" fill="none" stroke="#3cf2a0" stroke-width="4" stroke-dasharray="12 10"/>
+                  </g>
+                </g>
+                <!-- Iconic Round Metallic Elbow Joint -->
+                <circle cx="0" cy="0" r="28" fill="#94a3b8" stroke="#08090d" stroke-width="8"/>
+                <circle cx="0" cy="0" r="14" fill="#cbd5e1" stroke="#08090d" stroke-width="4"/>
+                <circle cx="0" cy="0" r="4" fill="#08090d"/>
+              </g>
+            </g>
+            <!-- Shoulder Joint Cap -->
+            <circle cx="4" cy="0" r="26" fill="#94a3b8" stroke="#08090d" stroke-width="7"/>
+          </g>
+        </g>
+
+        <!-- HEAD + HOOD + RIVETED IRON MASK (pivoted at neck) -->
+        <g transform="translate(0,-145)">
+          <g id="headGroup">
+            <!-- Emerald Hood Outer -->
+            <path d="M-158,38 C-172,-155 -115,-278 0,-288 C115,-278 172,-155 158,38 C110,64 -110,64 -158,38 Z" fill="url(#cloakGrad)" stroke="#08090d" stroke-width="9" stroke-linejoin="round"/>
+            <path d="M-158,38 C-172,-155 -115,-278 0,-288 C115,-278 172,-155 158,38 C110,64 -110,64 -158,38 Z" fill="url(#halftoneDark)"/>
+            <!-- Golden rim light on hood contour -->
+            <path d="M-142,24 C-152,-145 -102,-256 -2,-268" fill="none" stroke="#facc15" stroke-width="5" stroke-linecap="round" opacity=".82"/>
+            <!-- Dark Hood Cavity -->
+            <ellipse cx="0" cy="-98" rx="122" ry="145" fill="#070a0d" stroke="#08090d" stroke-width="6"/>
+
+            <!-- Steel Riveted Mask -->
+            <g transform="translate(0,-92)">
+              <circle cx="0" cy="0" r="106" fill="url(#steelGrad)" stroke="#08090d" stroke-width="8"/>
+              <circle cx="0" cy="0" r="106" fill="url(#halftoneLight)"/>
+              <!-- Brow + Cheek Plates + Nose Guard -->
+              <path d="M-92,-38 Q0,-56 92,-38 M-96,12 L-22,22 M96,12 L22,22" fill="none" stroke="#08090d" stroke-width="5" stroke-linecap="round"/>
+              <polygon points="-14,-44 14,-44 18,34 -18,34" fill="#94a3b8" stroke="#08090d" stroke-width="5" stroke-linejoin="round"/>
+              <!-- Mask Perimeter Rivets -->
+              <circle cx="-64" cy="-68" r="4.5" fill="#e2e8f0" stroke="#08090d" stroke-width="2.5"/>
+              <circle cx="0" cy="-88" r="4.5" fill="#e2e8f0" stroke="#08090d" stroke-width="2.5"/>
+              <circle cx="64" cy="-68" r="4.5" fill="#e2e8f0" stroke="#08090d" stroke-width="2.5"/>
+              <circle cx="-88" cy="-16" r="4.5" fill="#e2e8f0" stroke="#08090d" stroke-width="2.5"/>
+              <circle cx="88" cy="-16" r="4.5" fill="#e2e8f0" stroke="#08090d" stroke-width="2.5"/>
+              <circle cx="-78" cy="40" r="4.5" fill="#e2e8f0" stroke="#08090d" stroke-width="2.5"/>
+              <circle cx="78" cy="40" r="4.5" fill="#e2e8f0" stroke="#08090d" stroke-width="2.5"/>
+              <circle cx="-46" cy="78" r="4.5" fill="#e2e8f0" stroke="#08090d" stroke-width="2.5"/>
+              <circle cx="46" cy="78" r="4.5" fill="#e2e8f0" stroke="#08090d" stroke-width="2.5"/>
+              <!-- Mouth Grille -->
+              <rect x="-44" y="48" width="88" height="36" rx="7" fill="#1e293b" stroke="#08090d" stroke-width="5"/>
+              <line x1="-28" y1="50" x2="-28" y2="82" stroke="#94a3b8" stroke-width="4"/>
+              <line x1="-14" y1="50" x2="-14" y2="82" stroke="#94a3b8" stroke-width="4"/>
+              <line x1="0" y1="50" x2="0" y2="82" stroke="#94a3b8" stroke-width="4"/>
+              <line x1="14" y1="50" x2="14" y2="82" stroke="#94a3b8" stroke-width="4"/>
+              <line x1="28" y1="50" x2="28" y2="82" stroke="#94a3b8" stroke-width="4"/>
+
+              <!-- Articulated Eyes & Eyelids -->
+              <g id="eyesGroup">
+                <ellipse cx="-44" cy="-16" rx="28" ry="15" fill="url(#eyeGlow)"/>
+                <ellipse cx="44" cy="-16" rx="28" ry="15" fill="url(#eyeGlow)"/>
+                <polygon points="-68,-26 -20,-19 -24,-5 -64,-9" fill="#0b0d14" stroke="#08090d" stroke-width="3"/>
+                <polygon points="68,-26 20,-19 24,-5 64,-9" fill="#0b0d14" stroke="#08090d" stroke-width="3"/>
+                <polygon class="eyeCore" points="-62,-23 -26,-18 -29,-8 -59,-11" fill="#fef08a"/>
+                <polygon class="eyeCore" points="62,-23 26,-18 29,-8 59,-11" fill="#fef08a"/>
+              </g>
+            </g>
+          </g>
+        </g>
+      </g>
+    </g>
+  </svg>
+
+  <div id="scrim"></div>
+  <div class="handle">@akucintamarvel.id</div>
+  <div id="heroBanner">VICTOR VON DOOM</div>
+  <div id="captions"></div>
+</div>
+
+<script src="vendor/gsap.min.js"></script>
+<script>
+(function () {
+const SPEC = __SPEC__;
+const gsap = window.gsap;
+const tl = gsap.timeline({ paused: true });
+const NS = 'http://www.w3.org/2000/svg';
+const el = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
+
+if (SPEC.useSepiaFallback) {
+  document.getElementById('bgImg').classList.add('sepiaGrade');
+}
+
+// 1. Build radial comic god-rays behind Doctor Doom
+const rg = document.getElementById('godRays');
+for (let i = 0; i < 20; i++) {
+  const a = (i * 18) * (Math.PI / 180);
+  const spread = (i % 3 === 0 ? 5.5 : 2.8) * (Math.PI / 180);
+  const r = 980;
+  const x1 = Math.cos(a - spread) * r, y1 = Math.sin(a - spread) * r;
+  const x2 = Math.cos(a + spread) * r, y2 = Math.sin(a + spread) * r;
+  el('polygon', {
+    points: `0,0 ${x1.toFixed(1)},${y1.toFixed(1)} ${x2.toFixed(1)},${y2.toFixed(1)}`,
+    fill: i % 2 === 0 ? '#fde68a' : '#f59e0b',
+    opacity: i % 3 === 0 ? '.28' : '.14'
+  }, rg);
+}
+tl.to('#godRays', { rotation: 24, transformOrigin: '0px 0px', duration: 14.6, ease: 'none' }, 0);
+
+// 2. Floating cosmic dust / embers
+let seed = 41;
+const rnd = () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+const pg = document.getElementById('particles');
+for (let i = 0; i < 26; i++) {
+  const px = 120 + rnd() * 840, py = 320 + rnd() * 1100;
+  const c = el('circle', { cx: px.toFixed(1), cy: py.toFixed(1), r: (2 + rnd() * 3.5).toFixed(1), fill: i % 3 === 0 ? '#fb923c' : '#fef08a', opacity: (.25 + rnd() * .5).toFixed(2) }, pg);
+  tl.to(c, { y: -(90 + rnd() * 120), opacity: 0, duration: 3 + rnd() * 2, repeat: 4, ease: 'power1.out' }, rnd() * 2);
+}
+
+// 3. Background Ken Burns zoom
+tl.fromTo('#bgImg', { scale: 1.04, y: 0 }, { scale: 1.14, y: -26, duration: 14.6, ease: 'none' }, 0);
+
+// 4. Continuous breathing + cloak sway + eye blinks
+tl.to('#torsoGroup', { y: -7, duration: 1.7, yoyo: true, repeat: 8, ease: 'sine.inOut' }, 0);
+tl.to('#cloakBack', { scaleX: 1.03, transformOrigin: '50% 0%', duration: 2.1, yoyo: true, repeat: 6, ease: 'sine.inOut' }, 0);
+
+[1.9, 6.9, 10.6].forEach((bt) => {
+  tl.to('#eyesGroup', { scaleY: .1, transformOrigin: '50% 50%', duration: .07, ease: 'power2.in' }, bt);
+  tl.to('#eyesGroup', { scaleY: 1, transformOrigin: '50% 50%', duration: .09, ease: 'power2.out' }, bt + .08);
+});
+
+// 5. FULL-ARTICULATED ACTING CHOREOGRAPHY (4 BEATS via native SVG rotate around exact joint (0,0)!)
+const joints = {
+  ls: 12,
+  le: -24,
+  rs: -12,
+  re: 24,
+  headRot: 0,
+  headY: 0,
+  rigScale: 0.96,
+  rigY: 24,
+  orbScale: 0.4,
+  orbRot: 0,
+};
+
+const lsEl = document.getElementById('leftShoulder');
+const leEl = document.getElementById('leftElbow');
+const rsEl = document.getElementById('rightShoulder');
+const reEl = document.getElementById('rightElbow');
+const headEl = document.getElementById('headGroup');
+const rigEl = document.getElementById('doomRig');
+const orbEl = document.getElementById('energyOrb');
+
+function applyJoints() {
+  lsEl.setAttribute('transform', `rotate(${joints.ls.toFixed(2)})`);
+  leEl.setAttribute('transform', `rotate(${joints.le.toFixed(2)})`);
+  rsEl.setAttribute('transform', `rotate(${joints.rs.toFixed(2)})`);
+  reEl.setAttribute('transform', `rotate(${joints.re.toFixed(2)})`);
+  headEl.setAttribute('transform', `translate(0,${joints.headY.toFixed(2)}) rotate(${joints.headRot.toFixed(2)})`);
+  rigEl.setAttribute('transform', `translate(0,${joints.rigY.toFixed(2)}) scale(${joints.rigScale.toFixed(4)})`);
+  orbEl.setAttribute('transform', `translate(0,22) rotate(${joints.orbRot.toFixed(2)}) scale(${joints.orbScale.toFixed(3)})`);
+}
+applyJoints();
+
+// BEAT 1 (0.0s - 4.1s): Imposing idle stance, subtle head scan & forearm gesture
+tl.to(joints, { rigScale: 1.0, rigY: 0, duration: .9, ease: 'power2.out', onUpdate: applyJoints }, 0);
+tl.to(joints, { ls: 18, le: -30, duration: 1.8, yoyo: true, repeat: 1, ease: 'sine.inOut', onUpdate: applyJoints }, 0.2);
+tl.to(joints, { rs: -18, duration: 1.6, ease: 'power2.inOut', onUpdate: applyJoints }, 0.4);
+tl.to(joints, { re: 52, duration: 1.5, ease: 'power2.out', onUpdate: applyJoints }, 0.6);
+tl.to(joints, { re: 24, duration: 1.4, ease: 'power2.inOut', onUpdate: applyJoints }, 2.3);
+tl.to(joints, { headRot: -4, duration: 1.5, ease: 'sine.inOut', onUpdate: applyJoints }, 0.8);
+tl.to(joints, { headRot: 3, duration: 1.4, ease: 'sine.inOut', onUpdate: applyJoints }, 2.4);
+
+// BEAT 2 (4.1s - 7.8s): Power pose — raises right arm high outward to viewer's right with glowing orb!
+tl.to(joints, { rigScale: 1.04, rigY: -12, duration: .9, ease: 'power2.out', onUpdate: applyJoints }, 4.1);
+tl.to(joints, { headRot: -2, headY: -8, duration: .6, ease: 'power2.out', onUpdate: applyJoints }, 4.2);
+tl.to(joints, { rs: -122, re: -24, ls: 20, le: -28, duration: .65, ease: 'back.out(1.4)', onUpdate: applyJoints }, 4.2);
+tl.to('#energyOrb', { opacity: 1, duration: .45 }, 4.55);
+tl.to(joints, { orbScale: 1.15, duration: .45, ease: 'back.out(2)', onUpdate: applyJoints }, 4.55);
+tl.to(joints, { orbRot: 180, duration: 3.0, ease: 'none', onUpdate: applyJoints }, 4.55);
+tl.to('#godRays', { opacity: .78, duration: .5 }, 4.4);
+tl.to('.eyeCore', { fill: '#3cf2a0', duration: .35 }, 4.5);
+
+// BEAT 3 (7.8s - 11.8s): Bowed reflective/doubt pose matching screenshot posture!
+tl.to('#energyOrb', { opacity: 0, duration: .35 }, 7.65);
+tl.to(joints, { orbScale: 0.4, duration: .35, onUpdate: applyJoints }, 7.65);
+tl.to(joints, { rigScale: 0.99, rigY: 10, headRot: 5, headY: 16, rs: -14, re: 40, ls: 14, le: -40, duration: .85, ease: 'power2.inOut', onUpdate: applyJoints }, 7.8);
+tl.to('#moodOverlay', { opacity: .82, duration: .7 }, 7.9);
+tl.to('#godRays', { opacity: .24, duration: .7 }, 7.9);
+tl.to('.eyeCore', { fill: '#fde68a', opacity: .65, duration: .5 }, 8.0);
+
+// BEAT 4 (11.8s - 14.6s): Sovereign Victor Von Doom climax!
+tl.to('#moodOverlay', { opacity: .18, duration: .5 }, 11.9);
+tl.to(joints, { rigScale: 1.07, rigY: -10, duration: .55, ease: 'back.out(1.6)', onUpdate: applyJoints }, 11.95);
+tl.to(joints, { headRot: 0, headY: -4, rs: -36, re: 24, ls: 36, le: -24, duration: .5, ease: 'back.out(1.8)', onUpdate: applyJoints }, 12.0);
+tl.to('.eyeCore', { fill: '#ecfdf5', opacity: 1, duration: .25 }, 12.05);
+tl.to('#godRays', { opacity: .85, duration: .45 }, 12.05);
+tl.set('#heroBanner', { visibility: 'visible' }, 12.25);
+tl.fromTo('#heroBanner', { scale: 0, rotation: -6 }, { scale: 1, rotation: -2, duration: .38, ease: 'back.out(2.4)' }, 12.25);
+
+// 6. KARAOKE SUBTITLES (pure seek-deterministic via timeline onUpdate)
+const capBox = document.getElementById('captions');
+const pages = SPEC.captionPages || [];
+let lastPageKey = '';
+
+function renderCaptionsAtTime(t) {
+  const active = pages.find((p) => t >= p.start && t <= p.end);
+  if (!active) {
+    if (lastPageKey !== '') {
+      capBox.innerHTML = '';
+      lastPageKey = '';
+    }
+    return;
+  }
+  const key = String(active.start);
+  if (lastPageKey !== key) {
+    lastPageKey = key;
+    capBox.innerHTML = '';
+    (active.words || []).forEach((w, idx) => {
+      const span = document.createElement('span');
+      const isPink = w.highlight && /doom|neraka|terbesar/i.test(w.text);
+      span.className = 'word' + (w.highlight ? (isPink ? ' pink' : ' hl') : '');
+      span.dataset.idx = String(idx);
+      span.textContent = w.text;
+      capBox.appendChild(span);
+    });
+  }
+  const spans = capBox.querySelectorAll('.word');
+  (active.words || []).forEach((w, idx) => {
+    const elW = spans[idx];
+    if (!elW) return;
+    const isSpoken = t >= w.start;
+    elW.classList.toggle('spoken', isSpoken);
+    if (isSpoken && t <= w.end + 0.08) {
+      const p = Math.min(1, Math.max(0, (t - w.start) / Math.max(0.06, w.end - w.start)));
+      const s = 1 + 0.09 * Math.sin(p * Math.PI);
+      elW.style.transform = `scale(${s.toFixed(3)})`;
+    } else {
+      elW.style.transform = 'scale(1)';
+    }
+  });
+}
+
+tl.eventCallback('onUpdate', () => renderCaptionsAtTime(tl.time()));
+renderCaptionsAtTime(0);
+
+tl.set({}, {}, 14.6);
+window.__timelines = window.__timelines || {};
+window.__timelines["main"] = tl;
+})();
+</script>
+</body></html>
